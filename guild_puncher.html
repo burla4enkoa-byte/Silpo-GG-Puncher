@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#171923">
+<title>Guild Puncher — WoW Meme Edition</title>
+<style>
+:root{--bg:#171923;--panel:#252a38;--gold:#f3c66a;--red:#df4b4b;--muted:#aeb4c4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#30364a 0,#171923 62%);color:#f4f1e8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;justify-content:center;padding:18px 12px 30px}
+main{width:min(560px,100%)}header{text-align:center;margin:8px 0 16px}h1{margin:0;color:var(--gold);font-size:clamp(28px,8vw,42px);letter-spacing:2px;text-shadow:0 3px 0 #67491b,0 0 18px #f3c66a55}.subtitle{color:var(--muted);font-size:13px;margin-top:4px}
+.panel{background:linear-gradient(145deg,#292f40,#202431);border:1px solid #49516a;border-radius:18px;padding:15px;box-shadow:0 14px 35px #0006}
+label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px 2px}
+.name-row{display:flex;gap:8px}.name-row input{min-width:0;flex:1;background:#151925;color:#fff;border:1px solid #59627a;border-radius:10px;padding:12px;font-size:16px;outline:none}.name-row button,.small-btn{border:0;border-radius:10px;background:#8e682b;color:#fff4d6;font-weight:800;padding:0 14px;cursor:pointer}
+.arena{margin-top:14px;position:relative;overflow:hidden;border-radius:15px;border:1px solid #5a5260;background:linear-gradient(#34384a 0%,#272a38 60%,#38302c 61%,#25201f 100%);min-height:360px;display:flex;flex-direction:column;align-items:center;padding:14px 14px 10px}
+.arena:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 72%,#e7a64c24,transparent 45%);pointer-events:none}
+.enemy-name{font-size:23px;font-weight:900;color:#fff;text-shadow:0 2px 4px #000;z-index:1;max-width:100%;overflow-wrap:anywhere}
+.boss-tag{font-size:10px;letter-spacing:2px;color:#f3c66a;font-weight:900;margin:2px 0 8px;z-index:1}
+.hp-wrap{width:min(330px,90%);z-index:1}.hp-meta{display:flex;justify-content:space-between;font-size:12px;color:#f5e8d0;margin-bottom:5px;font-weight:800}.hpbar{height:17px;border:2px solid #111722;background:#111722;border-radius:20px;overflow:hidden;box-shadow:0 2px 4px #0008}.hpfill{height:100%;width:100%;background:linear-gradient(90deg,#8f1729,#ed5555);transition:width .18s ease}
+.fighter{position:relative;z-index:1;width:210px;height:205px;margin-top:4px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;user-select:none;transition:transform .08s}
+.fighter svg{width:100%;height:100%;filter:drop-shadow(0 8px 6px #0008);overflow:visible}.fighter.hit{animation:shake .22s}.fighter.dead{filter:grayscale(1);opacity:.45;transform:rotate(90deg) translateY(15px);transition:.5s}
+@keyframes shake{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-10px) rotate(-5deg)}45%{transform:translateX(9px) rotate(5deg)}70%{transform:translateX(-5px) rotate(-3deg)}}
+.floor{position:absolute;bottom:20px;width:220px;height:24px;border-radius:50%;background:#0008;filter:blur(8px)}
+.hitnum{position:absolute;z-index:4;font-size:30px;font-weight:1000;color:#ffe47a;text-shadow:2px 3px #741d1d,-1px -1px #111;pointer-events:none;animation:float .75s ease-out forwards}
+@keyframes float{0%{opacity:1;transform:translateY(0) scale(.7)}30%{transform:translateY(-25px) scale(1.25)}100%{opacity:0;transform:translateY(-90px) scale(1)}}
+.status{z-index:2;min-height:24px;font-size:13px;font-weight:800;color:#f3c66a;text-align:center;margin-top:-2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat{background:#171c28;border:1px solid #3d455b;border-radius:11px;padding:9px;text-align:center}.stat b{display:block;font-size:20px;color:#fff}.stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+.hit-button{width:100%;margin-top:13px;border:0;border-radius:14px;padding:17px 12px;background:linear-gradient(#d94b42,#9d2028);color:white;font-size:20px;font-weight:1000;letter-spacing:1px;box-shadow:0 5px 0 #65141c,0 8px 18px #0006;cursor:pointer;touch-action:manipulation}.hit-button:active{transform:translateY(4px);box-shadow:0 1px 0 #65141c}.hit-button:disabled{filter:grayscale(1);opacity:.65;cursor:default}
+.bottom{display:flex;justify-content:space-between;gap:8px;margin-top:11px}.small-btn{padding:10px 12px;background:#3d465d;border:1px solid #59627a}.hint{text-align:center;color:#8992a8;font-size:11px;margin-top:12px;line-height:1.5}
+.overlay{position:absolute;inset:0;background:#111b;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}.overlay.show{display:flex}.overlay h2{color:#ff7777;font-size:30px;margin:0 0 5px;text-shadow:0 3px #541}.overlay p{margin:0 0 15px;color:#fff}
+@media(max-width:380px){.arena{min-height:330px}.fighter{height:180px;width:190px}.name-row button{padding:0 10px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>GUILD PUNCHER</h1><div class="subtitle">WO W MEME EDITION · РАЗБОРКИ ПОСЛЕ ВАЙПА</div></header>
+<section class="panel">
+<label for="targetName">Кого сегодня наказываем?</label>
+<div class="name-row"><input id="targetName" maxlength="24" value="Твой тиммейт" placeholder="Ник из WoW"><button id="setName">ВЫЗВАТЬ</button></div>
+<div class="arena" id="arena">
+  <div class="enemy-name" id="enemyName">Твой тиммейт</div>
+  <div class="boss-tag">РЕЙД-БОСС · 1/1</div>
+  <div class="hp-wrap"><div class="hp-meta"><span>ЗДОРОВЬЕ</span><span id="hpText">1000 / 1000</span></div><div class="hpbar"><div class="hpfill" id="hpFill"></div></div></div>
+  <div class="floor"></div>
+  <div class="fighter" id="fighter" role="button" aria-label="Ударить тиммейта" tabindex="0">
+  <svg viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="skin" x2="0" y2="1"><stop stop-color="#a7c47b"/><stop offset="1" stop-color="#668b4d"/></linearGradient><linearGradient id="armor" x2="0" y2="1"><stop stop-color="#8c9bad"/><stop offset="1" stop-color="#3d4a60"/></linearGradient></defs>
+    <!-- cape -->
+    <path d="M68 91 Q28 110 48 190 L87 176 L104 104Z" fill="#702d32" stroke="#301b26" stroke-width="4"/>
+    <!-- body -->
+    <path d="M73 91 Q110 72 148 93 L161 163 Q111 184 59 162Z" fill="url(#armor)" stroke="#18202c" stroke-width="5"/>
+    <path d="M105 89 L112 164 M75 111 L151 111" stroke="#c4a35f" stroke-width="5"/>
+    <path d="M90 103 L111 119 L132 102 L127 148 L96 148Z" fill="#b18a48" stroke="#332b25" stroke-width="3"/>
+    <!-- arms -->
+    <path d="M72 101 Q43 105 35 137 L49 148 Q73 133 91 126" fill="url(#armor)" stroke="#18202c" stroke-width="8" stroke-linecap="round"/>
+    <path d="M145 103 Q177 98 183 124 L169 139 Q151 130 137 126" fill="url(#armor)" stroke="#18202c" stroke-width="8" stroke-linecap="round"/>
+    <!-- neck/head -->
+    <path d="M94 79 L94 96 Q111 109 128 94 L126 77" fill="#779b59" stroke="#263522" stroke-width="4"/>
+    <path d="M65 42 Q68 8 111 11 Q156 10 157 51 L145 88 Q126 108 94 91 Q69 78 65 42Z" fill="url(#skin)" stroke="#293722" stroke-width="5"/>
+    <!-- ears -->
+    <path d="M70 49 L35 31 L49 70 L74 68 M151 49 L185 29 L174 71 L150 69" fill="#86a960" stroke="#293722" stroke-width="5" stroke-linejoin="round"/>
+    <!-- tusks -->
+    <path d="M83 76 Q80 104 95 91 L96 78 M137 76 Q142 103 127 91 L125 78" fill="#f1e4bd" stroke="#6b624f" stroke-width="2"/>
+    <!-- brows and eyes -->
+    <path d="M79 47 L102 43 M119 43 L143 48" stroke="#34412a" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="92" cy="57" rx="7" ry="5" fill="#f4e8c8"/><ellipse cx="131" cy="57" rx="7" ry="5" fill="#f4e8c8"/>
+    <circle cx="94" cy="57" r="3" fill="#241d19"/><circle cx="129" cy="57" r="3" fill="#241d19"/>
+    <path d="M103 69 Q111 63 119 69" fill="none" stroke="#34412a" stroke-width="4" stroke-linecap="round"/>
+    <!-- helmet -->
+    <path d="M64 43 Q65 8 110 7 Q151 7 159 42 L143 35 L130 23 L111 30 L91 21 L77 38Z" fill="#596a83" stroke="#172131" stroke-width="5"/>
+    <path d="M108 12 L111 30 L130 23" fill="none" stroke="#d1b16b" stroke-width="4"/>
+    <!-- shoulder pads -->
+    <path d="M54 99 Q45 80 64 79 Q84 80 88 103 L73 119Z M137 101 Q146 77 165 83 Q183 91 168 116 L150 121Z" fill="#a47b43" stroke="#30271e" stroke-width="5"/>
+    <path d="M59 93 L76 103 M151 96 L166 103" stroke="#e0c17b" stroke-width="4"/>
+    <!-- belt -->
+    <path d="M65 155 Q111 168 155 155 L157 169 Q110 184 62 169Z" fill="#342c2a" stroke="#171719" stroke-width="4"/>
+    <rect x="101" y="157" width="21" height="19" rx="4" fill="#d1aa5c" stroke="#4b3822" stroke-width="3"/>
+    <!-- legs -->
+    <path d="M76 169 L72 199 L100 201 L108 174 M126 174 L135 201 L163 198 L151 166" fill="#4a566b" stroke="#171f2b" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M70 195 L103 195 M132 195 L166 194" stroke="#b18b50" stroke-width="5"/>
+  </svg>
+  </div>
+  <div class="status" id="status">Он опять не прожал деф?</div>
+  <div class="overlay" id="overlay"><h2>ЗАЛИЛ КЛЮЧ!</h2><p id="deadText">Тиммейт повержен.</p><button class="small-btn" id="again">ЕЩЁ РАЗ</button></div>
+</div>
+<div class="stats">
+ <div class="stat"><b id="hits">0</b><span>Удары</span></div>
+ <div class="stat"><b id="damage">0</b><span>Урон</span></div>
+ <div class="stat"><b id="crits">0</b><span>Криты</span></div>
+</div>
+<button class="hit-button" id="hit">👊 БУЦКАТЬ ТИММЕЙТА</button>
+<div class="bottom"><button class="small-btn" id="reset">↻ СБРОСИТЬ</button><button class="small-btn" id="share">⧉ СКОПИРОВАТЬ РЕЗУЛЬТАТ</button></div>
+<div class="hint">Нажимай по кнопке или прямо по персонажу. Иногда проходит КРИТ!<br>Все совпадения с реальными рейдерами не случайны 😈</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let hp=1000,hits=0,damage=0,crits=0,dead=false;
+const maxHp=1000;
+const quips=["Он опять не прожал деф?","Это за сорванный пул!","ПРЯМО В ЛИЦО!","За каждый лишний вайп!","Хилить себя надо было!","Тактика была понятна?"];
+function update(){
+ $("hpText").textContent=`${hp} / ${maxHp}`;$("hpFill").style.width=(hp/maxHp*100)+"%";
+ $("hits").textContent=hits;$("damage").textContent=damage;$("crits").textContent=crits;
+ $("hit").disabled=dead;
+}
+function hit(){
+ if(dead)return;
+ const crit=Math.random()<.18;const dmg=crit?Math.floor(90+Math.random()*71):Math.floor(25+Math.random()*36);
+ const actual=Math.min(hp,dmg);hp-=actual;hits++;damage+=actual;if(crit)crits++;
+ const f=$("fighter");f.classList.remove("hit");void f.offsetWidth;f.classList.add("hit");
+ const n=document.createElement("div");n.className="hitnum";n.textContent=(crit?"КРИТ! ":"-")+actual;n.style.left=(35+Math.random()*35)+"%";n.style.top=(35+Math.random()*20)+"%";$("arena").appendChild(n);setTimeout(()=>n.remove(),800);
+ $("status").textContent=crit?"💥 КРИТИЧЕСКИЙ УДАР!":quips[Math.floor(Math.random()*quips.length)];
+ if(hp<=0){dead=true;f.classList.add("dead");$("deadText").textContent=`${$("enemyName").textContent} получил ${damage} урона за ${hits} ударов.`;$("overlay").classList.add("show");}
+ update();
+}
+function reset(){hp=maxHp;hits=0;damage=0;crits=0;dead=false;$("fighter").classList.remove("dead");$("overlay").classList.remove("show");$("status").textContent="Он опять не прожал деф?";update();}
+function setName(){let name=$("targetName").value.trim()||"Твой тиммейт";$("enemyName").textContent=name;$("targetName").value=name;reset();}
+$("hit").addEventListener("click",hit);$("fighter").addEventListener("click",hit);$("fighter").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hit();}});
+$("setName").addEventListener("click",setName);$("targetName").addEventListener("keydown",e=>{if(e.key==="Enter")setName();});
+$("reset").addEventListener("click",reset);$("again").addEventListener("click",reset);
+$("share").addEventListener("click",async()=>{const s=`Я избил ${$("enemyName").textContent} в Guild Puncher! Удары: ${hits}, урон: ${damage}, криты: ${crits}.`;try{await navigator.clipboard.writeText(s);$("status").textContent="Результат скопирован!";}catch(e){$("status").textContent=s;}});
+update();
+</script>
+</body>
+</html>
